@@ -13,6 +13,11 @@
       "name": "live-plan",
       "source": "./plugins/live-plan",
       "description": "Live pane of the agent's plan steps and running shells with ETAs, plus a /queue for follow-up tasks."
+    },
+    {
+      "name": "external-agents",
+      "source": "./plugins/external-agents",
+      "description": "Delegate work to external agent CLIs (Gemini via agy) alongside Claude, e.g. two-model consensus on plans, research and code reviews."
     }
   ]
 }

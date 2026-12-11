@@ -1,0 +1,5 @@
+{
+  "name": "external-agents",
+  "version": "0.1.0",
+  "description": "Delegate work to external agent CLIs (Gemini via agy) alongside Claude, e.g. two-model consensus on plans, research and code reviews."
+}

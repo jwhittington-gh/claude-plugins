@@ -1,0 +1,110 @@
+{
+  "type": "object",
+  "properties": {
+    "responses": {
+      "type": "array",
+      "description": "One entry per finding from the OTHER agent",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "The other agent's finding id"
+          },
+          "stance": {
+            "type": "string",
+            "enum": [
+              "agree",
+              "disagree",
+              "refine"
+            ]
+          },
+          "reason": {
+            "type": "string"
+          },
+          "evidence": {
+            "type": "string",
+            "description": "file:line or source backing the stance"
+          },
+          "refined_claim": {
+            "type": "string",
+            "description": "Only for stance=refine"
+          }
+        },
+        "required": [
+          "id",
+          "stance",
+          "reason"
+        ]
+      }
+    },
+    "retractions": {
+      "type": "array",
+      "description": "Ids of your OWN findings you now withdraw, with why",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "reason": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "reason"
+        ]
+      }
+    },
+    "new_findings": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "claim": {
+            "type": "string"
+          },
+          "severity": {
+            "type": "string",
+            "enum": [
+              "blocker",
+              "major",
+              "minor",
+              "nit",
+              "info"
+            ]
+          },
+          "confidence": {
+            "type": "string",
+            "enum": [
+              "high",
+              "medium",
+              "low"
+            ]
+          },
+          "evidence": {
+            "type": "string"
+          },
+          "recommendation": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "claim",
+          "severity",
+          "confidence",
+          "evidence"
+        ]
+      },
+      "description": "Findings you missed in round 1, id prefix continues yours"
+    }
+  },
+  "required": [
+    "responses"
+  ]
+}

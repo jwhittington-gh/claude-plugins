@@ -1,0 +1,23 @@
+{
+  "type": "object",
+  "properties": {
+    "summary": { "type": "string", "description": "2-4 sentence overall take" },
+    "findings": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": { "type": "string", "description": "Short stable id, e.g. G1 / C1" },
+          "claim": { "type": "string" },
+          "severity": { "type": "string", "enum": ["blocker", "major", "minor", "nit", "info"] },
+          "confidence": { "type": "string", "enum": ["high", "medium", "low"] },
+          "evidence": { "type": "string", "description": "file:line, command output, or source URL" },
+          "recommendation": { "type": "string" }
+        },
+        "required": ["id", "claim", "severity", "confidence", "evidence"]
+      }
+    },
+    "open_questions": { "type": "array", "items": { "type": "string" } }
+  },
+  "required": ["summary", "findings"]
+}
