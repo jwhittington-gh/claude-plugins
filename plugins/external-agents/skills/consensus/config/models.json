@@ -1,0 +1,25 @@
+{
+  "tiers": {
+    "light":    { "claude": { "model": "sonnet", "effort": "medium" }, "gemini": { "model": "gemini-4-hydrogen-medium" } },
+    "standard": { "claude": { "model": "opus",   "effort": "high" },   "gemini": { "model": "gemini-4-hydrogen-high" } },
+    "deep":     { "claude": { "model": "opus",   "effort": "xhigh" },  "gemini": { "model": "gemini-4-hydrogen-xhigh" } }
+  },
+  "modes": {
+    "plan":     { "tier": "standard" },
+    "research": { "tier": "standard" },
+    "review":   { "tier": "standard" }
+  },
+  "auto_apply_recommendation": true,
+  "recommend": {
+    "deep": [
+      "review: diff over 400 changed lines, or touches auth/authz, payments, PII, migrations/schema, protos, concurrency or caching",
+      "plan: spans multiple repos/services, changes a public API/RPC/proto/Cassandra schema, or has no rollback",
+      "research: needs a cross-repo trace, conflicting sources, or the answer drives an irreversible decision"
+    ],
+    "light": [
+      "review: under 50 changed lines and only docs, tests, config or renames",
+      "plan: a single-file or mechanical change",
+      "research: a factual lookup answerable from one or two files"
+    ]
+  }
+}
